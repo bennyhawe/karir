@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KISAH KANTOR : Petualangan Membangun Karir Masa Depan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b1120; color: #f8fafc; user-select: none;
+    }
+    .app-shell { position: relative; width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+    .bg-layer {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      transition: opacity 0.8s ease, filter 0.6s ease; z-index: 0;
+    }
+    .bg-tint { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: background 0.6s ease; }
+    .skew-badge { transform: skewX(-10deg); }
+    .skew-badge > span { display: inline-block; transform: skewX(10deg); }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .dialogue-box {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 17, 32, 0.96) 100%);
+      backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
+    }
+    @keyframes portraitFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .portrait-card { animation: portraitFloat 4.5s ease-in-out infinite; transition: opacity 0.3s ease; }
+    @keyframes blinkBounce { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 0.35; transform: translateY(3px); } }
+    .continue-indicator { animation: blinkBounce 1s ease-in-out infinite; }
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.94); }
+      15% { opacity: 1; transform: translateY(0) scale(1); }
+      85% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    }
+    .toast-pill { animation: toastIn 2.4s ease forwards; }
+    .action-card { transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+    .action-card:hover { transform: translateY(-2px); border-color: rgba(245, 158, 11, 0.75); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+    .action-card:active { transform: scale(0.97); }
+    .choice-btn { transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .choice-btn:hover { transform: translateX(4px); }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 99px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.35s ease forwards; }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Dynamic Backgrounds & Office Slideshow -->
+    <div id="bg-office" class="bg-layer" style="background-image: url('images/bg_office.jpg'); opacity: 1;"></div>
+    <div id="bg-office-alt" class="bg-layer" style="background-image: url('images/bg_office.jpg'); opacity: 0;"></div>
+    <div id="bg-rooftop" class="bg-layer" style="background-image: url('images/bg_rooftop.jpg'); opacity: 0;"></div>
+    <div id="bg-cg" class="bg-layer" style="background-image: url('images/bg_cg.jpg'); opacity: 0;"></div>
+    <div id="bg-cg-pitch" class="bg-layer" style="background-image: url('images/cg_pitch.jpg'); opacity: 0;"></div>
+    <div id="bg-cg-studio" class="bg-layer" style="background-image: url('images/cg_studio.jpg'); opacity: 0;"></div>
+    <div id="bg-tint" class="bg-tint" style="background: linear-gradient(180deg, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.18) 55%, rgba(15,23,42,0.78) 100%);"></div>
+
+    <!-- Floating Toast Container -->
+    <div id="toast-container" class="pointer-events-none fixed top-16 sm:top-20 right-3 sm:right-5 z-50 flex flex-col items-end gap-1.5"></div>
+
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <section id="screen-title" class="relative z-20 flex flex-col items-center justify-center w-full h-full p-4 sm:p-6">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-slate-950/25 to-slate-950/50"></div>
+      <div class="relative z-10 w-full max-w-lg bg-slate-950/72 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/25 text-center fade-up">
+        <div class="inline-block skew-badge bg-amber-500 text-slate-950 font-black text-xs tracking-widest uppercase px-4 py-1 mb-4 shadow-lg">
+          <span>Workplace Life Sim · Visual Novel</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight drop-shadow">
+          KISAH KANTOR
+        </h1>
+        <p class="text-sm sm:text-lg font-bold text-amber-400 tracking-wide mt-1">
+          Petualangan Membangun Karir Masa Depan
+        </p>
+
+        <div class="mt-5 text-left max-w-xs mx-auto space-y-3">
+          <div>
+            <label for="input-mc-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Nama Karaktermu (MC)
+            </label>
+            <input id="input-mc-name" type="text" maxlength="16" value="Dika" placeholder="Masukkan nama..."
+              class="w-full rounded-xl bg-slate-900/90 border border-white/20 px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30 transition">
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Jenis Kelamin
+            </span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btn-gender-male"
+                class="py-2 rounded-xl border-2 border-sky-400 bg-sky-500/25 text-white font-extrabold text-xs transition">
+                👦 Cowok
+              </button>
+              <button type="button" id="btn-gender-female"
+                class="py-2 rounded-xl border border-white/20 bg-slate-900/70 text-slate-300 font-bold text-xs transition hover:border-pink-400/60">
+                👧 Cewek
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-2.5 max-w-xs mx-auto">
+          <button id="btn-start-new" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm tracking-wide shadow-lg shadow-amber-500/25 transition">
+            ▶ MULAI BARU
+          </button>
+          <button id="btn-continue-game" class="hidden w-full py-2.5 rounded-xl bg-sky-500/90 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+            ↻ LANJUTKAN SAVE TERAKHIR
+          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-title-load" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">
+              💾 Load Game
+            </button>
+            <button id="btn-title-gallery" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">
+              🏆 Ending (<span id="title-ending-count">0</span>/3)
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-slate-400 mt-5">
+          Gunakan klik / sentuh atau tekan Space/Enter untuk lanjut dialog.
+        </p>
+        <p class="text-[11px] text-slate-300 mt-2.5">
+          Presented by :
+          <a href="https://akukini.com" target="_blank" rel="noopener noreferrer"
+             class="font-bold text-amber-400 hover:text-amber-300 underline transition">
+            AkuKini.com
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="screen-game" class="hidden relative z-10 flex-col w-full h-full">
+      <header class="relative z-30 glass-panel border-b border-white/15 px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="skew-badge bg-amber-500 text-slate-950 font-black px-2.5 py-1 text-[11px] sm:text-xs shadow shrink-0">
+            <span id="hud-day-badge">H001 · SEN</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="hud-phase" class="text-[11px] sm:text-xs font-extrabold text-white truncate">Phase 1: Trainee</span>
+              <span id="hud-phase-day" class="text-[10px] font-semibold text-amber-300 shrink-0">(1/60)</span>
+            </div>
+            <div class="text-[10px] text-slate-300 truncate" id="hud-money-line">💰 Rp 5.000.000 · Bln 1</div>
+          </div>
+        </div>
+
+        <!-- Desktop stat pills -->
+        <div class="hidden md:flex items-center gap-2">
+          <div class="flex items-center gap-1 bg-slate-900/75 border border-white/10 rounded-lg px-2.5 py-1 text-xs font-bold">
+            <span>⚡</span><span id="hud-energy-desk" class="text-emerald-400">100</span>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-900/75 border border-white/10 rounded-lg px-2.5 py-1 text-xs font-bold">
+            <span>🧠</span><span id="hud-skill-desk" class="text-sky-400">20</span>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-900/75 border border-white/10 rounded-lg px-2.5 py-1 text-xs font-bold">
+            <span>⭐</span><span id="hud-rep-desk" class="text-amber-400">20</span>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-900/75 border border-white/10 rounded-lg px-2.5 py-1 text-xs font-bold">
+            <span>❤️</span><span id="hud-aff-desk" class="text-pink-400">15</span>
+          </div>
+        </div>
+
+        <!-- Menu buttons -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-hud-stat" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">📊 <span class="hidden sm:inline">Stat</span></button>
+          <button id="btn-hud-rel" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">❤️ <span class="hidden sm:inline">Relasi</span></button>
+          <button id="btn-hud-save" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">💾 <span class="hidden sm:inline">Save</span></button>
+          <button id="btn-hud-skip" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-amber-500/80 text-xs font-bold">⏩ <span class="hidden sm:inline">Skip</span></button>
+          <button id="btn-hud-mute" class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">🔊</button>
+        </div>
+
+        <!-- Mobile stat bar -->
+        <div class="flex md:hidden items-center justify-between w-full pt-1 border-t border-white/10 text-[11px] font-bold">
+          <span class="text-emerald-400">⚡ <span id="hud-energy-mob">100</span></span>
+          <span class="text-sky-400">🧠 <span id="hud-skill-mob">20</span></span>
+          <span class="text-amber-400">⭐ <span id="hud-rep-mob">20</span></span>
+          <span class="text-pink-400">❤️ <span id="hud-aff-mob">15</span></span>
+        </div>
+      </header>
+
+      <main class="relative flex-1 flex flex-col justify-end overflow-hidden p-3 sm:p-5">
+        <div id="cg-banner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 skew-badge bg-rose-500 text-white font-black text-xs px-4 py-1 shadow-xl uppercase tracking-widest">
+          <span>✦ Momen CG Spesial</span>
+        </div>
+
+        <!-- Portrait Stage -->
+        <div id="portrait-stage" class="relative z-10 flex-1 flex items-end justify-center pointer-events-none pb-2 min-h-0">
+          <div id="portrait-frame" class="hidden portrait-card relative h-[85%] max-h-[370px] sm:max-h-[430px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/70 bg-slate-900/40">
+            <img id="portrait-img" src="" alt="Karakter" class="w-full h-full object-cover object-top">
+            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+            <div id="portrait-mood" class="absolute top-2 right-2 bg-slate-950/75 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/15"></div>
+          </div>
+        </div>
+
+        <!-- Work Loading Overlay -->
+        <div id="work-loader" class="hidden relative z-30 w-full max-w-md mx-auto glass-panel rounded-2xl p-5 text-center shadow-2xl border border-amber-400/40 fade-up">
+          <div class="text-sm font-black text-amber-300 mb-2">💼 Sedang Bekerja...</div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div id="work-loader-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-100" style="width: 0%;"></div>
+          </div>
+          <div class="text-[11px] text-slate-300 mt-2">Menyelesaikan tugas harian & mengasah insting kerja...</div>
+        </div>
+
+        <!-- ==================== 4 MAIN MENU HUB ==================== -->
+        <div id="hub-panel" class="hidden relative z-30 w-full max-w-3xl mx-auto glass-panel rounded-2xl p-4 sm:p-5 shadow-2xl border border-white/20 fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400" id="hub-sub">Aktivitas Harian</span>
+              <h2 class="text-base sm:text-lg font-black text-white" id="hub-title">Mau ngapain hari ini?</h2>
+            </div>
+            <div class="text-right text-[11px] text-slate-300 font-semibold">
+              Target Naik Jabatan: <span class="text-sky-300 font-bold">Skill ≥ 85</span> & <span class="text-amber-300 font-bold">Rep ≥ 85</span>
+            </div>
+          </div>
+
+          <div id="hub-warning" class="hidden mb-3 rounded-xl bg-rose-500/20 border border-rose-400/50 px-3 py-2 text-xs text-rose-200 font-semibold">
+            ⚠️ Energimu habis/kritis! Bekerja atau belajar saat Energy 0 akan menurunkan Skill karena kelelahan.
+          </div>
+
+          <!-- Main 4 Actions -->
+          <div id="hub-main-actions" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button data-action="work" class="action-card text-left rounded-xl bg-slate-900/85 border border-white/15 p-3.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">💼</span>
+                <span class="text-[10px] font-bold text-rose-300">-20 ⚡</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">Kerja</div>
+              <div class="text-[10px] text-slate-300">+1 Skill, +Reputasi</div>
+            </button>
+
+            <button data-action="network" class="action-card text-left rounded-xl bg-slate-900/85 border border-white/15 p-3.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">☕</span>
+                <span class="text-[10px] font-bold text-sky-300">-15 ⚡</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">Networking</div>
+              <div class="text-[10px] text-slate-300">Maks 5×/orang per hari</div>
+            </button>
+
+            <button data-action="study" class="action-card text-left rounded-xl bg-slate-900/85 border border-white/15 p-3.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">📚</span>
+                <span class="text-[10px] font-bold text-amber-300">Rp 100rb</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">Belajar Skill</div>
+              <div class="text-[10px] text-slate-300">+1 Skill, -15 ⚡</div>
+            </button>
+
+            <button data-action="rest" class="action-card text-left rounded-xl bg-slate-900/85 border border-white/15 p-3.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🍽️</span>
+                <span class="text-[10px] font-bold text-emerald-300">Rp 50rb</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">Istirahat</div>
+              <div class="text-[10px] text-slate-300">Makan / Ganti Hari</div>
+            </button>
+          </div>
+
+          <!-- Networking Character Picker (10 chars!) -->
+          <div id="hub-network-picker" class="hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-sky-300">Pilih rekan kerja (maks. 5× per orang / hari):</span>
+              <button id="btn-cancel-network" class="text-xs font-bold text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-white/10">← Kembali</button>
+            </div>
+            <div id="network-char-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 max-h-[250px] overflow-y-auto custom-scroll pr-1"></div>
+          </div>
+
+          <!-- Istirahat Sub-menu (Makan / Ganti Hari) -->
+          <div id="hub-rest-picker" class="hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-emerald-300">Pilih jenis istirahat:</span>
+              <button id="btn-cancel-rest" class="text-xs font-bold text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-white/10">← Kembali</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="btn-rest-eat" class="action-card text-left rounded-xl bg-slate-900/85 border border-white/15 p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-black text-white">🍜 Makan</span>
+                  <span class="text-xs font-bold text-emerald-400">+10 ⚡</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">Biaya: Rp 50.000 · Sisa hari ini: <strong id="eat-remaining">5</strong>/5</div>
+              </button>
+              <button id="btn-rest-nextday" class="action-card text-left rounded-xl bg-slate-900/85 border border-white/15 p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-black text-white">🌙 Ganti Hari</span>
+                  <span class="text-xs font-bold text-emerald-400">+25 ⚡</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1" id="nextday-cost-label">Biaya: Rp 50.000 · Lanjut ke hari berikutnya</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== DIALOGUE & BLIND CHOICES ==================== -->
+        <div id="vn-panel" class="hidden relative z-30 w-full max-w-4xl mx-auto flex flex-col gap-2.5">
+          <div id="choice-container" class="hidden flex flex-col gap-2 max-w-2xl mx-auto w-full mb-1"></div>
+          <div id="dialogue-box" class="dialogue-box rounded-2xl p-4 sm:p-5 cursor-pointer relative min-h-[120px] flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1.5">
+              <div id="speaker-badge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-black tracking-wide bg-amber-500 text-slate-950 shadow">
+                <span id="speaker-name">Narator</span>
+              </div>
+              <span id="dialogue-hint" class="text-[10px] text-slate-400 font-medium">Klik untuk lanjut</span>
+            </div>
+            <p id="dialogue-text" class="text-sm sm:text-[15px] leading-relaxed text-slate-100 font-medium min-h-[48px]"></p>
+            <div class="flex justify-end mt-1">
+              <span id="continue-arrow" class="continue-indicator text-amber-400 text-xs font-black">▼</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== ENDING / SPOUSE SELECT SCREEN ==================== -->
+    <section id="screen-ending" class="hidden relative z-30 flex-col items-center justify-center w-full h-full p-4 sm:p-6 overflow-y-auto custom-scroll">
+      <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+      <div class="relative z-10 w-full max-w-xl glass-panel rounded-3xl overflow-hidden shadow-2xl border border-white/20 fade-up my-auto">
+        <div class="relative h-44 sm:h-52 w-full overflow-hidden">
+          <img id="ending-image" src="" alt="Ending" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+          <div class="absolute top-3 left-3 skew-badge bg-amber-500 text-slate-950 font-black text-[11px] px-3 py-1 uppercase tracking-widest">
+            <span id="ending-badge">ENDING</span>
+          </div>
+          <div class="absolute bottom-3 left-4 right-4">
+            <h2 id="ending-title" class="text-2xl sm:text-3xl font-black text-white drop-shadow">Judul Ending</h2>
+            <p id="ending-subtitle" class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p id="ending-story" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          <div id="ending-stats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2.5 text-center">
+              <div class="text-[10px] text-slate-400">Skill Akhir</div>
+              <div id="end-stat-skill" class="text-base font-black text-sky-400">0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2.5 text-center">
+              <div class="text-[10px] text-slate-400">Reputasi</div>
+              <div id="end-stat-rep" class="text-base font-black text-amber-400">0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2.5 text-center">
+              <div class="text-[10px] text-slate-400">Rata2 Aff</div>
+              <div id="end-stat-aff" class="text-base font-black text-pink-400">0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2.5 text-center">
+              <div class="text-[10px] text-slate-400">Skor Ending</div>
+              <div id="end-stat-score" class="text-base font-black text-emerald-400">0%</div>
+            </div>
+          </div>
+          <div id="ending-actions" class="flex flex-col sm:flex-row gap-2.5 mt-5">
+            <button id="btn-ending-replay" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm">↻ Main Lagi</button>
+            <button id="btn-ending-gallery" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-sm">🏆 Galeri (<span id="end-gallery-count">0</span>/3)</button>
+            <button id="btn-ending-title" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-sm">Judul</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+      <div class="glass-panel rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col border border-white/20 shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-white/15 bg-slate-900/50">
+          <h3 id="modal-title" class="text-sm sm:text-base font-black text-white">Menu</h3>
+          <button id="btn-close-modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-500/80 text-white font-bold text-sm flex items-center justify-center">✕</button>
+        </div>
+        <div id="modal-body" class="p-4 overflow-y-auto custom-scroll flex-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="story.js?v=5.0"></script>
+  <script>
+    // =========================================================================
+    // KISAH KANTOR v5 ENGINE (5 Phase x 60 Hari, Blind Choice, 10 Karakter)
+    // =========================================================================
+    const DAY_NAMES = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM'];
+    const PHASES = ['Trainee', 'Staff', 'SPV', 'Manajer', 'Direktur'];
+    const SAVE_PREFIX = 'kisah_kantor_v5_';
+    const GALLERY_KEY = 'kisah_kantor_v5_gallery';
+    const MONTHLY_SALARY = 5000000;
+    const MAX_EAT_PER_DAY = 5;
+    const MAX_NET_PER_CHAR_DAY = 5;
+
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      if (!isMuted) startBGM();
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.06, delay = 0) {
+      if (isMuted || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay); osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+    function sfxClick() { playTone(620, 0.05, 'triangle', 0.05); }
+    function sfxGood() { playTone(523, 0.08, 'sine', 0.06, 0); playTone(659, 0.11, 'sine', 0.06, 0.06); playTone(784, 0.14, 'sine', 0.05, 0.12); }
+    function sfxWarn() { playTone(210, 0.14, 'sawtooth', 0.04, 0); playTone(165, 0.18, 'sawtooth', 0.04, 0.1); }
+    function sfxPayday() { playTone(880, 0.1, 'triangle', 0.06, 0); playTone(1174, 0.18, 'triangle', 0.06, 0.08); }
+    function sfxEnding() { playTone(392, 0.18, 'sine', 0.06, 0); playTone(523, 0.18, 'sine', 0.06, 0.12); playTone(659, 0.22, 'sine', 0.06, 0.24); playTone(784, 0.4, 'sine', 0.07, 0.36); }
+
+    // Playlist BGM bergantian (bgm.mp3 -> bgm2.mp3 -> bgm.mp3)
+    const BGM_TRACKS = ['bgm.mp3', 'bgm2.mp3'];
+    let bgmIndex = 0;
+    let bgmInitialized = false;
+    function initBGMPlaylist() {
+      const bgm = document.getElementById('bgm-audio');
+      if (!bgm || bgmInitialized) return;
+      bgmInitialized = true;
+      bgm.src = BGM_TRACKS[bgmIndex];
+      bgm.addEventListener('ended', () => {
+        bgmIndex = (bgmIndex + 1) % BGM_TRACKS.length;
+        bgm.src = BGM_TRACKS[bgmIndex];
+        if (!isMuted) { bgm.volume = 0.45; bgm.play().catch(() => {}); }
+      });
+    }
+    function startBGM() {
+      const bgm = document.getElementById('bgm-audio');
+      if (!bgm || isMuted) return;
+      initBGMPlaylist();
+      bgm.volume = 0.45;
+      bgm.play().catch(() => {});
+    }
+    function stopBGM() {
+      const bgm = document.getElementById('bgm-audio');
+      if (bgm) bgm.pause();
+    }
+
+    // Slideshow latar kantor otomatis (1 menit)
+    const OFFICE_BG_SLIDES = ['images/bg_office.jpg', 'images/bg_office2.jpg', 'images/bg_office3.jpg'];
+    const OFFICE_SLIDE_INTERVAL_MS = 60000;
+    let availableOfficeSlides = ['images/bg_office.jpg'];
+    let officeSlideIdx = 0;
+    let officeUseAlt = false;
+
+    function preloadOfficeSlides() {
+      const found = [];
+      let checked = 0;
+      OFFICE_BG_SLIDES.forEach((src) => {
+        const img = new Image();
+        img.onload = () => {
+          found.push(src); checked++;
+          if (checked === OFFICE_BG_SLIDES.length) availableOfficeSlides = OFFICE_BG_SLIDES.filter(u => found.includes(u));
+        };
+        img.onerror = () => {
+          checked++;
+          if (checked === OFFICE_BG_SLIDES.length && found.length > 0) availableOfficeSlides = OFFICE_BG_SLIDES.filter(u => found.includes(u));
+        };
+        img.src = src;
+      });
+    }
+    function startOfficeSlideshow() {
+      preloadOfficeSlides();
+      setInterval(() => {
+        if (!state || state.bg !== 'office' || availableOfficeSlides.length <= 1) return;
+        officeSlideIdx = (officeSlideIdx + 1) % availableOfficeSlides.length;
+        const nextUrl = `url('${availableOfficeSlides[officeSlideIdx]}')`;
+        const mainL = el('bg-office'); const altL = el('bg-office-alt');
+        if (!officeUseAlt) { altL.style.backgroundImage = nextUrl; altL.style.opacity = '1'; mainL.style.opacity = '0'; officeUseAlt = true; }
+        else { mainL.style.backgroundImage = nextUrl; mainL.style.opacity = '1'; altL.style.opacity = '0'; officeUseAlt = false; }
+      }, OFFICE_SLIDE_INTERVAL_MS);
+    }
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    function createInitialState(mcName = 'Dika', gender = 'male') {
+      return {
+        mcName: (mcName || 'Dika').trim() || 'Dika',
+        gender: gender === 'female' ? 'female' : 'male',
+        totalDay: 1,         // total hari kerja berjalan
+        phase: 1,            // 1..5 (Trainee, Staff, SPV, Manajer, Direktur)
+        phaseDay: 1,         // 1..60 (atau ditambah 20 jika ulang evaluasi)
+        phaseTargetDay: 60,
+        energy: 100,         // 0..100
+        skill: 20,           // 0..100
+        reputation: 20,      // 0..100
+        money: 5000000,      // Mulai Rp 5 juta + gaji Rp 5jt tiap 20 hari
+        eatToday: 0,
+        netToday: {},        // { charId: count } maks 5/hari
+        netStreakChar: null,
+        netStreakCount: 0,
+        daysNoWork: 0,       // untuk skill karatan
+        affection: {
+          raka: 15, sinta: 15, budi: 15, maya: 15, nadia: 10,
+          bima: 15, hendra: 10, citra: 15, laras: 15, arga: 15
+        },
+        seenStory: [],
+        seenMicro: [],
+        seenNetwork: {},
+        bg: 'office',
+        tint: 'day'
+      };
+    }
+
+    let state = createInitialState();
+    let selectedGender = 'male';
+    let dialogueQueue = [];
+    let currentLine = null;
+    let typingTimer = null;
+    let isTyping = false;
+    let fullText = '';
+    let onSceneEnd = null;
+    let isSkipping = false;
+    let skipTimer = null;
+    let pendingChoices = null;
+    let isWorking = false;
+
+    const el = (id) => document.getElementById(id);
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const formatRupiah = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    const formatRupiahShort = (n) => n >= 1000000 ? 'Rp ' + (n/1000000).toFixed(1).replace('.0','') + 'jt' : 'Rp ' + Math.round(n/1000) + 'rb';
+
+    function getAvgAffection() {
+      const keys = Object.keys(CHARS);
+      const sum = keys.reduce((acc, k) => acc + (state.affection[k] || 0), 0);
+      return Math.round((sum / keys.length) * 10) / 10;
+    }
+
+    function getEndingScore() {
+      return Math.round(((state.reputation + state.skill + getAvgAffection()) / 3) * 10) / 10;
+    }
+
+    function getOppositeGenderChars() {
+      const pGen = state.gender === 'female' ? 'female' : 'male';
+      return Object.values(CHARS).filter(c => c.gender !== pGen);
+    }
+
+    function showToast(text, cls = 'bg-slate-900/95 border-amber-400/70 text-amber-300') {
+      const div = document.createElement('div');
+      div.className = `toast-pill border px-3 py-1.5 rounded-xl text-xs font-extrabold shadow-lg ${cls}`;
+      div.textContent = text;
+      el('toast-container').appendChild(div);
+      setTimeout(() => div.remove(), 2500);
+    }
+
+    function applyEffects(eff = {}) {
+      if (eff.energy) {
+        state.energy = clamp(state.energy + eff.energy, 0, 100);
+        showToast(`${eff.energy > 0 ? '+' : ''}${eff.energy} Energy ⚡`, eff.energy > 0 ? 'bg-emerald-950/90 border-emerald-400 text-emerald-300' : 'bg-rose-950/90 border-rose-400 text-rose-300');
+      }
+      if (eff.skill) {
+        state.skill = clamp(state.skill + eff.skill, 0, 100);
+        showToast(`${eff.skill > 0 ? '+' : ''}${eff.skill} Skill 🧠`, eff.skill > 0 ? 'bg-sky-950/90 border-sky-400 text-sky-300' : 'bg-rose-950/90 border-rose-400 text-rose-300');
+      }
+      if (eff.rep) {
+        state.reputation = clamp(state.reputation + eff.rep, 0, 100);
+        showToast(`${eff.rep > 0 ? '+' : ''}${eff.rep} Reputasi ⭐`, eff.rep > 0 ? 'bg-amber-950/90 border-amber-400 text-amber-300' : 'bg-rose-950/90 border-rose-400 text-rose-300');
+      }
+      if (eff.money) {
+        state.money = Math.max(0, state.money + eff.money);
+        showToast(`${eff.money > 0 ? '+' : ''}${formatRupiahShort(eff.money)} 💰`, eff.money > 0 ? 'bg-emerald-950/90 border-emerald-400 text-emerald-300' : 'bg-slate-900/95 border-slate-400 text-slate-200');
+      }
+      if (eff.aff) {
+        Object.keys(eff.aff).forEach((k) => {
+          if (state.affection[k] !== undefined && CHARS[k]) {
+            const d = eff.aff[k];
+            state.affection[k] = clamp(state.affection[k] + d, 0, 100);
+            showToast(`${d > 0 ? '+' : ''}${d} ❤️ ${CHARS[k].name}`, d > 0 ? 'bg-pink-950/90 border-pink-400 text-pink-200' : 'bg-rose-950/90 border-rose-400 text-rose-300');
+          }
+        });
+      }
+      updateHUD();
+    }
+
+    function setBackground(bgName, tint = 'day') {
+      state.bg = bgName; state.tint = tint;
+      el('bg-office').style.opacity = (bgName === 'office' && !officeUseAlt) ? '1' : '0';
+      el('bg-office-alt').style.opacity = (bgName === 'office' && officeUseAlt) ? '1' : '0';
+      el('bg-rooftop').style.opacity = bgName === 'rooftop' ? '1' : '0';
+      el('bg-cg').style.opacity = bgName === 'cg' ? '1' : '0';
+      el('bg-cg-pitch').style.opacity = bgName === 'cg_pitch' ? '1' : '0';
+      el('bg-cg-studio').style.opacity = bgName === 'cg_studio' ? '1' : '0';
+      const isCG = ['cg', 'cg_pitch', 'cg_studio'].includes(bgName);
+      el('cg-banner').classList.toggle('hidden', !isCG);
+      const t = el('bg-tint');
+      if (tint === 'night') t.style.background = 'linear-gradient(180deg, rgba(15,23,42,0.72) 0%, rgba(30,27,75,0.62) 60%, rgba(2,6,23,0.92) 100%)';
+      else if (tint === 'sunset') t.style.background = 'linear-gradient(180deg, rgba(124,45,18,0.28) 0%, rgba(15,23,42,0.24) 55%, rgba(15,23,42,0.82) 100%)';
+      else t.style.background = 'linear-gradient(180deg, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.18) 55%, rgba(15,23,42,0.78) 100%)';
+    }
+
+    function updateHUD() {
+      const dayName = DAY_NAMES[(state.totalDay - 1) % 5];
+      const monthNum = Math.ceil(state.totalDay / 20);
+      const roleName = PHASES[state.phase - 1] || 'Direktur';
+      const avgAff = Math.round(getAvgAffection());
+
+      el('hud-day-badge').textContent = `H${String(state.totalDay).padStart(3,'0')} · ${dayName}`;
+      el('hud-phase').textContent = `Phase ${state.phase}: ${roleName}`;
+      el('hud-phase-day').textContent = `(${state.phaseDay}/${state.phaseTargetDay})`;
+      el('hud-money-line').textContent = `💰 ${formatRupiah(state.money)} · Bln ${monthNum}`;
+
+      el('hud-energy-desk').textContent = state.energy;
+      el('hud-skill-desk').textContent = state.skill;
+      el('hud-rep-desk').textContent = state.reputation;
+      el('hud-aff-desk').textContent = avgAff;
+
+      el('hud-energy-mob').textContent = state.energy;
+      el('hud-skill-mob').textContent = state.skill;
+      el('hud-rep-mob').textContent = state.reputation;
+      el('hud-aff-mob').textContent = avgAff;
+
+      el('hub-warning').classList.toggle('hidden', state.energy > 0);
+      el('eat-remaining').textContent = Math.max(0, MAX_EAT_PER_DAY - (state.eatToday || 0));
+      el('nextday-cost-label').textContent = state.money >= 50000 ? 'Biaya: Rp 50.000 · +25 Energy' : 'Darurat Gratis: +15 Energy (uang < 50rb)';
+    }
+
+    // =========================================================================
+    // SAVE / LOAD / GALLERY
+    // =========================================================================
+    function getUnlockedEndings() {
+      try { return JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function unlockEnding(id) {
+      try {
+        const list = getUnlockedEndings();
+        if (!list.includes(id)) { list.push(id); localStorage.setItem(GALLERY_KEY, JSON.stringify(list)); }
+        updateTitleGalleryBadge();
+      } catch (e) {}
+    }
+    function updateTitleGalleryBadge() {
+      const cnt = getUnlockedEndings().length;
+      el('title-ending-count').textContent = cnt;
+      el('end-gallery-count').textContent = cnt;
+      try {
+        const hasAny = localStorage.getItem(SAVE_PREFIX + 'auto') || localStorage.getItem(SAVE_PREFIX + '1') || localStorage.getItem(SAVE_PREFIX + '2') || localStorage.getItem(SAVE_PREFIX + '3');
+        el('btn-continue-game').classList.toggle('hidden', !hasAny);
+      } catch (e) {}
+    }
+    function saveToSlot(slot, silent = false) {
+      try {
+        localStorage.setItem(SAVE_PREFIX + slot, JSON.stringify({
+          state: JSON.parse(JSON.stringify(state)),
+          savedAt: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+        }));
+        if (!silent) { showToast(`Tersimpan di Slot ${slot}!`, 'bg-emerald-950/90 border-emerald-400 text-emerald-300'); sfxGood(); }
+        updateTitleGalleryBadge();
+      } catch (e) {}
+    }
+    function loadFromSlot(slot) {
+      try {
+        const raw = localStorage.getItem(SAVE_PREFIX + slot);
+        if (!raw) return false;
+        const p = JSON.parse(raw);
+        if (!p || !p.state) return false;
+        state = p.state;
+        stopSkip(); clearTyping();
+        el('screen-title').classList.add('hidden');
+        el('screen-ending').classList.add('hidden');
+        el('screen-game').classList.remove('hidden'); el('screen-game').classList.add('flex');
+        setBackground(state.bg || 'office', state.tint || 'day');
+        closeModal(); showDailyHub();
+        showToast(`Memuat ${slot === 'auto' ? 'Auto-Save' : 'Slot ' + slot} (Hari ${state.totalDay})`);
+        sfxGood();
+        return true;
+      } catch (e) { return false; }
+    }
+
+    // =========================================================================
+    // VISUAL NOVEL ENGINE (BLIND CHOICES: NO +/- TAGS BEFORE PICKING!)
+    // =========================================================================
+    const replaceVars = (t) => (t || '').replace(/\{MC\}/g, state.mcName);
+
+    function showPortrait(charId, mood = '') {
+      const frame = el('portrait-frame');
+      if (!charId || !CHARS[charId] || ['cg','cg_pitch','cg_studio'].includes(state.bg)) {
+        frame.classList.add('hidden'); return;
+      }
+      const ch = CHARS[charId];
+      el('portrait-img').src = ch.portrait;
+      frame.className = `portrait-card relative h-[85%] max-h-[370px] sm:max-h-[430px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-2 ${ch.borderClass} bg-slate-900/40`;
+      if (mood) { el('portrait-mood').textContent = mood; el('portrait-mood').classList.remove('hidden'); }
+      else el('portrait-mood').classList.add('hidden');
+    }
+
+    function clearTyping() { if (typingTimer) { clearInterval(typingTimer); typingTimer = null; } isTyping = false; }
+    function stopSkip() {
+      isSkipping = false;
+      if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
+      el('btn-hud-skip').classList.remove('bg-amber-500', 'text-slate-950');
+      el('btn-hud-skip').classList.add('bg-white/10');
+    }
+    function toggleSkip() {
+      if (el('vn-panel').classList.contains('hidden')) return;
+      isSkipping = !isSkipping;
+      const b = el('btn-hud-skip');
+      if (isSkipping) { b.classList.remove('bg-white/10'); b.classList.add('bg-amber-500', 'text-slate-950'); if (!pendingChoices) advanceDialogue(); }
+      else stopSkip();
+    }
+
+    function playScene(lines, afterScene = null) {
+      dialogueQueue = Array.isArray(lines) ? lines.slice() : (lines ? [lines] : []);
+      onSceneEnd = afterScene;
+      pendingChoices = null;
+      el('hub-panel').classList.add('hidden');
+      el('work-loader').classList.add('hidden');
+      el('vn-panel').classList.remove('hidden');
+      el('choice-container').classList.add('hidden');
+      el('choice-container').innerHTML = '';
+      showNextLine();
+    }
+
+    function showNextLine() {
+      if (dialogueQueue.length === 0) {
+        stopSkip();
+        el('vn-panel').classList.add('hidden');
+        showPortrait(null);
+        const cb = onSceneEnd; onSceneEnd = null;
+        if (cb) cb();
+        return;
+      }
+      const line = dialogueQueue.shift();
+      currentLine = line;
+      if (line.bg) setBackground(line.bg, line.tint || state.tint);
+      if (line.effect) applyEffects(line.effect);
+      if (line.sfx === 'good') sfxGood();
+      else if (line.sfx === 'warn') sfxWarn();
+      else if (line.sfx === 'payday') sfxPayday();
+
+      if (line.char) showPortrait(line.char, line.mood || '');
+      else if (line.hideChar) showPortrait(null);
+
+      const badge = el('speaker-badge');
+      const spk = el('speaker-name');
+      if (line.char && CHARS[line.char]) {
+        spk.textContent = line.speaker || CHARS[line.char].name;
+        badge.className = `inline-flex items-center px-3 py-0.5 rounded-full text-xs font-black tracking-wide ${CHARS[line.char].badgeClass} shadow`;
+      } else {
+        spk.textContent = line.speaker || 'Narator';
+        badge.className = 'inline-flex items-center px-3 py-0.5 rounded-full text-xs font-black tracking-wide bg-slate-200 text-slate-900 shadow';
+      }
+
+      fullText = replaceVars(line.text);
+      const dt = el('dialogue-text');
+      clearTyping();
+      if (isSkipping) {
+        dt.textContent = fullText;
+        if (line.choices && line.choices.length > 0) { stopSkip(); renderChoices(line.choices); }
+        else skipTimer = setTimeout(showNextLine, 90);
+        return;
+      }
+      dt.textContent = '';
+      el('continue-arrow').classList.add('invisible');
+      el('dialogue-hint').textContent = line.choices ? 'Pilih keputusanmu' : 'Klik untuk lanjut';
+      isTyping = true;
+      let idx = 0;
+      typingTimer = setInterval(() => {
+        idx += 2; dt.textContent = fullText.slice(0, idx);
+        if (idx >= fullText.length) {
+          clearTyping();
+          el('continue-arrow').classList.remove('invisible');
+          if (line.choices && line.choices.length > 0) renderChoices(line.choices);
+        }
+      }, 15);
+    }
+
+    // BLIND CHOICE: Sengaja tidak menampilkan info +/- sebelum dipilih!
+    function renderChoices(choices) {
+      pendingChoices = choices;
+      const box = el('choice-container');
+      box.innerHTML = '';
+      box.classList.remove('hidden');
+      el('continue-arrow').classList.add('invisible');
+      choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold shadow-lg bg-slate-900/95 hover:bg-amber-500 border-amber-400/60 hover:border-amber-300 text-white hover:text-slate-950';
+        btn.textContent = replaceVars(choice.label);
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          initAudio(); sfxClick();
+          pendingChoices = null;
+          box.classList.add('hidden'); box.innerHTML = '';
+          if (choice.effect) applyEffects(choice.effect);
+          if (choice.next) dialogueQueue = choice.next.concat(dialogueQueue);
+          if (choice.onPick) choice.onPick();
+          showNextLine();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function advanceDialogue() {
+      initAudio();
+      if (el('vn-panel').classList.contains('hidden') || pendingChoices) return;
+      if (isTyping) {
+        clearTyping();
+        el('dialogue-text').textContent = fullText;
+        el('continue-arrow').classList.remove('invisible');
+        if (currentLine && currentLine.choices) renderChoices(currentLine.choices);
+        return;
+      }
+      sfxClick();
+      showNextLine();
+    }
+
+    // =========================================================================
+    // EVENTS PICKER (Non-repeating Story & Micro Events!)
+    // =========================================================================
+    function pickRandomEvent(type) {
+      const isMicro = type === 'micro';
+      const source = isMicro ? MICRO_EVENTS : STORY_EVENTS_POOL;
+      const seenArr = isMicro ? state.seenMicro : state.seenStory;
+      // Filter Micro Event romansa agar WAJIB beda gender!
+      const pGen = state.gender === 'female' ? 'female' : 'male';
+      let eligible = source.map((ev, idx) => ({ ev, idx })).filter(({ ev }) => {
+        if (ev.forGender && ev.forGender !== pGen) return false;
+        if (ev.romance && ev.char && CHARS[ev.char] && CHARS[ev.char].gender === pGen) return false;
+        return true;
+      });
+      let pool = eligible.filter(x => !seenArr.includes(x.idx));
+      if (pool.length === 0) {
+        if (isMicro) state.seenMicro = []; else state.seenStory = [];
+        pool = eligible;
+      }
+      if (pool.length === 0) return null;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      (isMicro ? state.seenMicro : state.seenStory).push(pick.idx);
+      const res = typeof pick.ev === 'function' ? pick.ev(state) : pick.ev;
+      return Array.isArray(res) ? res : (res ? [res] : null);
+    }
+
+    function triggerContextualEvent(source, afterCb) {
+      const roll = Math.random();
+      if (source === 'work' && roll < 0.45) {
+        const ev = pickRandomEvent('story');
+        if (ev) { playScene(ev, afterCb); return; }
+      } else if (source === 'network' && roll < 0.45) {
+        const ev = pickRandomEvent('micro');
+        if (ev) { playScene(ev, afterCb); return; }
+      }
+      afterCb();
+    }
+
+    // =========================================================================
+    // DAILY HUB & 4 CORE MENUS
+    // =========================================================================
+    function showDailyHub() {
+      stopSkip();
+      setBackground('office', 'day');
+      showPortrait(null);
+      el('vn-panel').classList.add('hidden');
+      el('work-loader').classList.add('hidden');
+      el('hub-panel').classList.remove('hidden');
+      el('hub-main-actions').classList.remove('hidden');
+      el('hub-network-picker').classList.add('hidden');
+      el('hub-rest-picker').classList.add('hidden');
+      el('hub-sub').textContent = `Hari ke-${state.totalDay} · Phase ${state.phase}: ${PHASES[state.phase-1]}`;
+      el('hub-title').textContent = `Mau ngapain hari ini, ${state.mcName}?`;
+      updateHUD();
+    }
+
+    function handleWork() {
+      if (isWorking) return;
+      isWorking = true;
+      state.daysNoWork = 0;
+      el('hub-panel').classList.add('hidden');
+      el('work-loader').classList.remove('hidden');
+      const bar = el('work-loader-bar');
+      bar.style.width = '0%';
+      let p = 0;
+      const timer = setInterval(() => {
+        p += 12;
+        bar.style.width = Math.min(100, p) + '%';
+        if (p >= 100) {
+          clearInterval(timer);
+          isWorking = false;
+          el('work-loader').classList.add('hidden');
+          if (state.energy <= 0) {
+            sfxWarn();
+            applyEffects({ skill: -2, rep: -1 });
+            playScene([{ bg: 'office', tint: 'night', speaker: 'Narator', text: 'Energimu sudah 0! Kamu memaksa bekerja hingga tidak fokus dan membuat kesalahan kecil.' }], showDailyHub);
+          } else {
+            sfxGood();
+            applyEffects({ energy: -20, skill: 1, rep: 2 });
+            triggerContextualEvent('work', showDailyHub);
+          }
+        }
+      }, 65);
+    }
+
+    function handleStudy() {
+      if (state.money < 100000) {
+        sfxWarn();
+        showToast('Uang tidak cukup (butuh Rp 100.000)!', 'bg-rose-950/90 border-rose-400 text-rose-200');
+        return;
+      }
+      state.daysNoWork = 0;
+      if (state.energy <= 0) {
+        sfxWarn();
+        applyEffects({ money: -100000, skill: -1 });
+        playScene([{ bg: 'office', tint: 'night', speaker: 'Narator', text: 'Kamu ikut kelas saat sangat lelah — materi tidak masuk dan energimu terkuras!' }], showDailyHub);
+        return;
+      }
+      sfxGood();
+      applyEffects({ money: -100000, energy: -15, skill: 1 });
+      playScene([{ bg: 'office', tint: 'sunset', speaker: 'Narator', text: 'Kamu mengikuti sesi belajar skill intensif. Kemampuan analisismu makin tajam!' }], showDailyHub);
+    }
+
+    function renderNetworkPicker() {
+      el('hub-main-actions').classList.add('hidden');
+      el('hub-network-picker').classList.remove('hidden');
+      const grid = el('network-char-grid');
+      grid.innerHTML = '';
+      Object.values(CHARS).forEach((ch) => {
+        const used = state.netToday[ch.id] || 0;
+        const left = MAX_NET_PER_CHAR_DAY - used;
+        const aff = state.affection[ch.id] || 0;
+        const card = document.createElement('button');
+        card.disabled = left <= 0;
+        card.className = `action-card rounded-xl border p-2 flex flex-col items-center text-center gap-1 ${left <= 0 ? 'bg-slate-950/50 border-white/5 opacity-45 cursor-not-allowed' : 'bg-slate-900/85 border-white/15'}`;
+        card.innerHTML = `
+          <div class="w-12 h-12 rounded-xl overflow-hidden border-2 ${ch.borderClass}">
+            <img src="${ch.portrait}" alt="${ch.name}" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="text-[11px] font-extrabold text-white truncate w-full">${ch.name}</div>
+          <div class="text-[9px] font-bold text-pink-300">❤️ ${aff} · Sisa ${left}/5</div>
+        `;
+        if (left > 0) card.addEventListener('click', () => { initAudio(); sfxClick(); startNetwork(ch.id); });
+        grid.appendChild(card);
+      });
+    }
+
+    function startNetwork(charId) {
+      if (state.energy <= 0) {
+        sfxWarn();
+        showToast('Energi habis! Istirahat/Makan dulu.', 'bg-rose-950/90 border-rose-400 text-rose-200');
+        return;
+      }
+      state.netToday[charId] = (state.netToday[charId] || 0) + 1;
+      applyEffects({ energy: -15 });
+
+      // Streak penalty rule: 3x networking beruntun dgn kandidat lawan jenis -> cemburu!
+      const pGen = state.gender === 'female' ? 'female' : 'male';
+      if (CHARS[charId].gender !== pGen) {
+        if (state.netStreakChar === charId) state.netStreakCount += 1;
+        else { state.netStreakChar = charId; state.netStreakCount = 1; }
+        if (state.netStreakCount >= 3) {
+          state.netStreakCount = 0;
+          const rivals = getOppositeGenderChars().filter(c => c.id !== charId);
+          const victim = rivals[Math.floor(Math.random() * rivals.length)];
+          if (victim) {
+            state.affection[victim.id] = clamp(state.affection[victim.id] - 4, 0, 100);
+            showToast(`😒 ${victim.name} cemburu melihatmu akrab terus dgn ${CHARS[charId].name} (-4 ❤️)`, 'bg-rose-950/95 border-rose-400 text-rose-200');
+          }
+        }
+      }
+
+      // Ambil dialog Networking non-repeating & anti-sesama-jenis untuk topik Romansa
+      const all = NETWORK_DIALOGUES[charId] || [];
+      if (!state.seenNetwork[charId]) state.seenNetwork[charId] = [];
+      const allowed = all.map((d, idx) => ({ d, idx })).filter(({ d }) => !(d.topic === 'Romansa' && CHARS[charId].gender === pGen));
+      let pool = allowed.filter(x => !state.seenNetwork[charId].includes(x.idx));
+      if (pool.length === 0) { state.seenNetwork[charId] = []; pool = allowed; }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      state.seenNetwork[charId].push(pick.idx);
+      const d = pick.d;
+
+      // Tambah reputasi jika networking dengan atasan (Pak Budi / Pak Hendra)
+      const bossBonus = (charId === 'budi' || charId === 'hendra') ? { rep: 2 } : {};
+      const effA = Object.assign({}, bossBonus, d.effA || { aff: { [charId]: 4 } });
+      const effB = Object.assign({}, d.effB || { aff: { [charId]: -2 }, skill: 1 });
+
+      playScene([
+        { bg: d.bg || 'rooftop', tint: 'sunset', speaker: 'Narator', text: `[${d.topic || 'Obrolan'}] ${d.text}` },
+        { char: charId, mood: d.mood || '😊 Santai', text: d.q,
+          choices: [
+            { label: d.a, effect: effA, next: [{ char: charId, mood: '😄 Senang', text: d.replyA || 'Asik banget ngobrol sama kamu, {MC}!' }] },
+            { label: d.b, effect: effB, next: [{ char: charId, mood: '🙂 Berpikir', text: d.replyB || 'Hmm, aku mengerti sudut pandangmu.' }] }
+          ]
+        }
+      ], () => triggerContextualEvent('network', showDailyHub));
+    }
+
+    function handleEat() {
+      if ((state.eatToday || 0) >= MAX_EAT_PER_DAY) {
+        sfxWarn(); showToast('Kamu sudah kenyang (maks. 5× makan/hari)!', 'bg-amber-950/90 border-amber-400 text-amber-200'); return;
+      }
+      if (state.money < 50000) {
+        sfxWarn(); showToast('Uang tidak cukup (butuh Rp 50.000)!', 'bg-rose-950/90 border-rose-400 text-rose-200'); return;
+      }
+      state.eatToday = (state.eatToday || 0) + 1;
+      sfxGood();
+      applyEffects({ money: -50000, energy: 10 });
+      updateHUD();
+    }
+
+    function handleNextDay() {
+      sfxClick();
+      if (state.money >= 50000) {
+        applyEffects({ money: -50000, energy: 25 });
+      } else {
+        applyEffects({ energy: 15 });
+        showToast('Istirahat darurat gratis (+15 ⚡)');
+      }
+
+      // Advance day & reset daily limits
+      state.totalDay += 1;
+      state.phaseDay += 1;
+      state.eatToday = 0;
+      state.netToday = {};
+      state.daysNoWork = (state.daysNoWork || 0) + 1;
+
+      // Skill karatan jika 3 hari berturut-turut tidak kerja/belajar
+      if (state.daysNoWork >= 3) {
+        state.daysNoWork = 0;
+        applyEffects({ skill: -1 });
+        showToast('⚠️ Insting kerjamu mulai tumpul! (-1 Skill)', 'bg-rose-950/90 border-rose-400 text-rose-200');
+      }
+
+      // Gaji bulanan Rp 5.000.000 setiap 20 hari kerja!
+      if ((state.totalDay - 1) > 0 && (state.totalDay - 1) % 20 === 0) {
+        sfxPayday();
+        applyEffects({ money: MONTHLY_SALARY });
+        showToast('🎉 Gaji Bulanan Rp 5.000.000 Cair!', 'bg-amber-500 border-white text-slate-950');
+      }
+
+      saveToSlot('auto', true);
+
+      // Cek akhir Phase (setiap 60 hari / perpanjangan 20 hari)
+      if (state.phaseDay > state.phaseTargetDay) {
+        handlePhaseEvaluation();
+        return;
+      }
+
+      // Peluang event otomatis di pagi hari (50%)
+      const r = Math.random();
+      if (r < 0.25) {
+        const ev = pickRandomEvent('story');
+        if (ev) { playScene(ev, showDailyHub); return; }
+      } else if (r < 0.50) {
+        const ev = pickRandomEvent('micro');
+        if (ev) { playScene(ev, showDailyHub); return; }
+      }
+      showDailyHub();
+    }
+
+    function handlePhaseEvaluation() {
+      if (state.skill >= 85 && state.reputation >= 85) {
+        if (state.phase < 5) {
+          state.phase += 1;
+          state.phaseDay = 1;
+          state.phaseTargetDay = 60;
+          const newTitle = PHASES[state.phase - 1];
+          // Standar jabatan baru naik: sesuaikan Skill & Rep ke 45 agar tetap menantang!
+          state.skill = 45;
+          state.reputation = 45;
+          sfxPayday();
+          playScene([
+            { bg: 'cg', tint: 'sunset', hideChar: true, speaker: 'Narator', text: `🎉 SELAMAT! Kamu resmi NAIK JABATAN menjadi **${newTitle}**!` },
+            { bg: 'office', tint: 'day', char: 'hendra', mood: '👏 Bangga', text: `Luar biasa, {MC}. Sebagai ${newTitle}, standar tantanganmu kini lebih tinggi. Buktikan lagi selama 3 bulan ke depan!` }
+          ], showDailyHub);
+        } else {
+          // Tamat Phase 5 (Direktur)!
+          openEndingChoiceScreen();
+        }
+      } else {
+        // Belum memenuhi 85/85 -> Ulang Evaluasi 1 bulan (20 hari)
+        state.phaseTargetDay += 20;
+        sfxWarn();
+        playScene([
+          { bg: 'office', tint: 'sunset', char: 'budi', mood: '🧐 Evaluasi', text: `{MC}, Skill (${state.skill}) atau Reputasimu (${state.reputation}) belum mencapai 85. Kamu harus **mengulang evaluasi selama 1 bulan (20 hari)** di posisi ${PHASES[state.phase-1]}.` }
+        ], showDailyHub);
+      }
+    }
+
+    // =========================================================================
+    // 3 ENDINGS LOGIC: (Rep + Skill + AvgAff) / 3
+    // > 75% => 3 pilihan (CEO, Build Own Company, Menikah & Financial Freedom)
+    // <= 75% => 2 pilihan (Menikah & Financial Freedom, Build Own Company)
+    // =========================================================================
+    function openEndingChoiceScreen() {
+      stopSkip(); clearTyping();
+      const score = getEndingScore();
+      const canCEO = score > 75;
+      const choices = [];
+      if (canCEO) {
+        choices.push({ label: '👑 Jadi CEO Kreativa Studio', onPick: () => showFinalEnding('ceo') });
+      }
+      choices.push({ label: '🚀 Build Own Company (Bangun Perusahaan Sendiri)', onPick: () => showFinalEnding('company') });
+      choices.push({ label: '💍 Menikah & Financial Freedom', onPick: () => openSpousePicker() });
+
+      playScene([
+        { bg: 'rooftop', tint: 'sunset', speaker: 'Narator', text: `Akhir Phase 5! Skor Performa Akhirmu: **${score}%** (Rep ${state.reputation} + Skill ${state.skill} + Rata-rata Aff ${getAvgAffection()} ÷ 3).` },
+        { bg: 'rooftop', tint: 'sunset', char: 'hendra', mood: '🌅 Final', text: canCEO ? 'Luar biasa! Skor di atas 75% membuka semua 3 pilihan masa depan!' : 'Perjalananmu luar biasa! Pilih satu dari dua jalan masa depan yang terbuka untukmu.', choices }
+      ]);
+    }
+
+    function openSpousePicker() {
+      const candidates = getOppositeGenderChars();
+      const html = candidates.map(ch => `
+        <button data-spouse="${ch.id}" class="action-card w-full flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 border border-white/15 text-left">
+          <img src="${ch.portrait}" alt="${ch.name}" class="w-12 h-14 rounded-lg object-cover object-top border-2 ${ch.borderClass}">
+          <div class="flex-1">
+            <div class="text-sm font-black text-white">${ch.name}</div>
+            <div class="text-[10px] text-amber-300">${ch.role}</div>
+            <div class="text-[11px] font-bold text-pink-300 mt-0.5">❤️ Affection: ${state.affection[ch.id]}/100</div>
+          </div>
+          <span class="text-xs font-extrabold text-amber-400">Pilih →</span>
+        </button>
+      `).join('');
+      openModal('💍 Pilih Pasangan Hidupmu', `<div class="space-y-2">${html}</div>`);
+      el('modal-body').querySelectorAll('[data-spouse]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const spId = btn.getAttribute('data-spouse');
+          closeModal();
+          showFinalEnding('marriage', spId);
+        });
+      });
+    }
+
+    function showFinalEnding(endingId, spouseId = null) {
+      stopSkip(); clearTyping(); sfxEnding();
+      unlockEnding(endingId);
+      el('screen-game').classList.add('hidden'); el('screen-game').classList.remove('flex');
+      el('screen-ending').classList.remove('hidden'); el('screen-ending').classList.add('flex');
+
+      const score = getEndingScore();
+      let badge = '', title = '', sub = '', story = '', img = ASSETS.bgCG;
+      if (endingId === 'ceo') {
+        badge = 'Ending 1 / 3 · Puncak Eksekutif';
+        title = 'Jadi CEO!';
+        sub = 'Pemimpin Tertinggi Kreativa Studio';
+        story = `Dengan skor performa ${score}%, Pak Hendra menyerahkan tampuk kepemimpinan perusahaan kepadamu. Dari seorang Trainee hingga duduk di kursi CEO, ${state.mcName} menjadi legenda di industri kreatif Jakarta!`;
+        img = ASSETS.bgCG;
+      } else if (endingId === 'company') {
+        badge = 'Ending 2 / 3 · Wirausaha';
+        title = 'Build Own Company';
+        sub = 'Founder & Creative Director';
+        story = `Berbekal tabungan ${formatRupiah(state.money)}, pengalaman 5 phase karir, dan jaringan luas, ${state.mcName} mendirikan perusahaan kreatif sendiri dan sukses menjadi panutan generasi baru!`;
+        img = ASSETS.bgCGStudio;
+      } else {
+        const partner = CHARS[spouseId] ? CHARS[spouseId].name : 'Pasangan Impian';
+        badge = 'Ending 3 / 3 · Romansa & Kebebasan';
+        title = 'Menikah & Financial Freedom';
+        sub = `Hidup Bahagia bersama ${partner}`;
+        story = `Setelah perjalanan panjang penuh strategi dan intrik kantor, ${state.mcName} memilih menikah dengan ${partner} serta menikmati kebebasan finansial dari hasil kerja keras selama 15 bulan penuh!`;
+        img = ASSETS.bgRooftop;
+      }
+
+      el('ending-badge').textContent = badge;
+      el('ending-title').textContent = title;
+      el('ending-subtitle').textContent = sub;
+      el('ending-story').textContent = story;
+      el('ending-image').src = img;
+      el('end-stat-skill').textContent = state.skill;
+      el('end-stat-rep').textContent = state.reputation;
+      el('end-stat-aff').textContent = getAvgAffection();
+      el('end-stat-score').textContent = score + '%';
+      el('end-gallery-count').textContent = getUnlockedEndings().length;
+    }
+
+    // =========================================================================
+    // MODALS
+    // =========================================================================
+    function openModal(title, html) { el('modal-title').textContent = title; el('modal-body').innerHTML = html; el('modal-overlay').classList.remove('hidden'); }
+    function closeModal() { el('modal-overlay').classList.add('hidden'); }
+
+    function openStatModal() {
+      const role = PHASES[state.phase - 1];
+      openModal('📊 Status Karyawan', `
+        <div class="flex items-center justify-between bg-slate-900/70 rounded-xl p-3 border border-white/10 mb-3">
+          <div>
+            <div class="text-base font-black text-white">${state.mcName} <span class="text-xs text-slate-300">(${state.gender === 'female' ? '👧 Cewek' : '👦 Cowok'})</span></div>
+            <div class="text-xs font-bold text-amber-400">Phase ${state.phase}: ${role}</div>
+          </div>
+          <div class="text-right text-xs font-bold text-slate-200">Hari ${state.totalDay}<br><span class="text-[10px] text-amber-300">(${state.phaseDay}/${state.phaseTargetDay})</span></div>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          ${barRow('⚡ Energy', state.energy, 'bg-emerald-400')}
+          ${barRow('🧠 Skill (Target 85)', state.skill, 'bg-sky-400')}
+          ${barRow('⭐ Reputasi (Target 85)', state.reputation, 'bg-amber-400')}
+          ${barRow('❤️ Rata-rata Affection', getAvgAffection(), 'bg-pink-400')}
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <div class="rounded-xl bg-slate-900/70 border border-white/10 p-3">
+            <div class="text-[10px] text-slate-400">Uang</div>
+            <div class="text-sm font-black text-emerald-400">${formatRupiah(state.money)}</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-white/10 p-3">
+            <div class="text-[10px] text-slate-400">Estimasi Skor Ending</div>
+            <div class="text-sm font-black text-amber-300">${getEndingScore()}%</div>
+          </div>
+        </div>
+      `);
+    }
+    function barRow(lbl, val, cls) {
+      const p = clamp(Math.round(val), 0, 100);
+      return `<div><div class="flex justify-between font-bold mb-1"><span>${lbl}</span><span>${val}/100</span></div><div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${cls}" style="width:${p}%"></div></div></div>`;
+    }
+
+    function openRelModal() {
+      const pGen = state.gender === 'female' ? 'female' : 'male';
+      const rows = Object.values(CHARS).map(ch => {
+        const aff = state.affection[ch.id] || 0;
+        const badge = ch.gender !== pGen ? '💖 Kandidat Romansa' : '🤝 Rekan / Mentor';
+        return `
+          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/75 border border-white/10">
+            <img src="${ch.portrait}" alt="${ch.name}" class="w-12 h-14 rounded-lg object-cover object-top border-2 ${ch.borderClass} shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between"><span class="text-xs font-black text-white">${ch.name}</span><span class="text-[11px] font-bold text-pink-300">❤️ ${aff}/100</span></div>
+              <div class="text-[10px] text-amber-300">${ch.role} · ${badge}</div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden my-1"><div class="h-full bg-gradient-to-r from-pink-500 to-amber-400" style="width:${aff}%"></div></div>
+            </div>
+          </div>`;
+      }).join('');
+      openModal(`❤️ Relasi 10 Karakter (Rata2: ${getAvgAffection()})`, `<div class="space-y-2">${rows}</div>`);
+    }
+
+    function openSaveModal(loadOnly = false) {
+      const slots = ['auto', '1', '2', '3'];
+      const html = slots.map(slot => {
+        let info = '<span class="text-slate-400 text-xs">Kosong</span>';
+        let has = false;
+        try {
+          const raw = localStorage.getItem(SAVE_PREFIX + slot);
+          if (raw) {
+            const p = JSON.parse(raw); has = true;
+            info = `<div class="text-xs font-bold text-white">${p.state.mcName} · H${p.state.totalDay} (${PHASES[p.state.phase-1]})</div><div class="text-[10px] text-amber-300">${p.savedAt}</div>`;
+          }
+        } catch (e) {}
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/75 border border-white/10">
+            <div><div class="text-[10px] font-black uppercase text-slate-400">${slot === 'auto' ? 'Auto-Save' : 'Slot ' + slot}</div>${info}</div>
+            <div class="flex gap-1.5">
+              ${!loadOnly && slot !== 'auto' ? `<button data-save="${slot}" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs">Save</button>` : ''}
+              ${has ? `<button data-load="${slot}" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-extrabold text-xs">Load</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      openModal(loadOnly ? '💾 Load Game' : '💾 Save / Load Game', `<div class="space-y-2">${html}</div>`);
+      el('modal-body').querySelectorAll('[data-save]').forEach(b => b.addEventListener('click', () => { saveToSlot(b.getAttribute('data-save')); openSaveModal(false); }));
+      el('modal-body').querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => loadFromSlot(b.getAttribute('data-load'))));
+    }
+
+    function openGalleryModal() {
+      const unlocked = getUnlockedEndings();
+      const html = ENDINGS_INFO.map((e, i) => {
+        const open = unlocked.includes(e.id);
+        return `<div class="p-3 rounded-xl border ${open ? 'bg-slate-900/80 border-amber-400/50' : 'bg-slate-950/60 border-white/10 opacity-70'}">
+          <div class="text-xs font-black ${open ? 'text-amber-300' : 'text-slate-400'}">${open ? '🏆' : '🔒'} #${i+1} · ${open ? e.title : 'Belum Terbuka'}</div>
+          <p class="text-[11px] text-slate-300 mt-1">${open ? e.desc : 'Selesaikan Phase 5 untuk membuka ending ini.'}</p>
+        </div>`;
+      }).join('');
+      openModal(`🏆 Galeri Ending (${unlocked.length}/3)`, `<div class="space-y-2">${html}</div>`);
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    function setGenderUI(g) {
+      selectedGender = g === 'female' ? 'female' : 'male';
+      const bm = el('btn-gender-male'); const bf = el('btn-gender-female');
+      if (selectedGender === 'male') {
+        bm.className = 'py-2 rounded-xl border-2 border-sky-400 bg-sky-500/25 text-white font-extrabold text-xs transition';
+        bf.className = 'py-2 rounded-xl border border-white/20 bg-slate-900/70 text-slate-300 font-bold text-xs transition';
+        if (el('input-mc-name').value === 'Sari') el('input-mc-name').value = 'Dika';
+      } else {
+        bf.className = 'py-2 rounded-xl border-2 border-pink-400 bg-pink-500/25 text-white font-extrabold text-xs transition';
+        bm.className = 'py-2 rounded-xl border border-white/20 bg-slate-900/70 text-slate-300 font-bold text-xs transition';
+        if (el('input-mc-name').value === 'Dika') el('input-mc-name').value = 'Sari';
+      }
+    }
+
+    function startNewGame() {
+      initAudio(); sfxGood();
+      const name = el('input-mc-name').value.trim() || (selectedGender === 'female' ? 'Sari' : 'Dika');
+      state = createInitialState(name, selectedGender);
+      el('screen-title').classList.add('hidden');
+      el('screen-ending').classList.add('hidden');
+      el('screen-game').classList.remove('hidden'); el('screen-game').classList.add('flex');
+      const intro = [
+        { bg: 'office', tint: 'day', speaker: 'Narator', text: 'Selamat datang di **Kreativa Studio Jakarta**! Perjalanan 5 Phase karirmu (Trainee → Staff → SPV → Manajer → Direktur) resmi dimulai.' },
+        { char: 'maya', mood: '😊 Ramah', text: 'Halo {MC}! Ini 10 rekan & pimpinan utamamu di sini. Atur energimu, jaga skill & reputasi tetap ≥ 85 tiap akhir phase, dan hati-hati dengan pilihanmu!' }
+      ];
+      playScene(intro, showDailyHub);
+    }
+
+    function returnToTitle() {
+      stopSkip(); clearTyping();
+      el('screen-game').classList.add('hidden'); el('screen-game').classList.remove('flex');
+      el('screen-ending').classList.add('hidden'); el('screen-ending').classList.remove('flex');
+      el('screen-title').classList.remove('hidden');
+      setBackground('office', 'day'); updateTitleGalleryBadge();
+    }
+
+    window.addEventListener('load', () => {
+      updateTitleGalleryBadge();
+      startOfficeSlideshow();
+      el('btn-gender-male').addEventListener('click', () => { initAudio(); sfxClick(); setGenderUI('male'); });
+      el('btn-gender-female').addEventListener('click', () => { initAudio(); sfxClick(); setGenderUI('female'); });
+      el('btn-start-new').addEventListener('click', startNewGame);
+      el('btn-continue-game').addEventListener('click', () => { initAudio(); if (!loadFromSlot('auto') && !loadFromSlot('1')) startNewGame(); });
+      el('btn-title-load').addEventListener('click', () => { initAudio(); sfxClick(); openSaveModal(true); });
+      el('btn-title-gallery').addEventListener('click', () => { initAudio(); sfxClick(); openGalleryModal(); });
+
+      el('btn-hud-stat').addEventListener('click', () => { initAudio(); sfxClick(); openStatModal(); });
+      el('btn-hud-rel').addEventListener('click', () => { initAudio(); sfxClick(); openRelModal(); });
+      el('btn-hud-save').addEventListener('click', () => { initAudio(); sfxClick(); openSaveModal(false); });
+      el('btn-hud-skip').addEventListener('click', () => { initAudio(); toggleSkip(); });
+      el('btn-hud-mute').addEventListener('click', () => {
+        initAudio(); isMuted = !isMuted;
+        el('btn-hud-mute').textContent = isMuted ? '🔇' : '🔊';
+        if (isMuted) stopBGM(); else startBGM();
+      });
+
+      el('dialogue-box').addEventListener('click', advanceDialogue);
+      document.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          initAudio(); sfxClick();
+          const a = btn.getAttribute('data-action');
+          if (a === 'work') handleWork();
+          else if (a === 'study') handleStudy();
+          else if (a === 'network') renderNetworkPicker();
+          else if (a === 'rest') { el('hub-main-actions').classList.add('hidden'); el('hub-rest-picker').classList.remove('hidden'); updateHUD(); }
+        });
+      });
+      el('btn-cancel-network').addEventListener('click', () => { el('hub-network-picker').classList.add('hidden'); el('hub-main-actions').classList.remove('hidden'); });
+      el('btn-cancel-rest').addEventListener('click', () => { el('hub-rest-picker').classList.add('hidden'); el('hub-main-actions').classList.remove('hidden'); });
+      el('btn-rest-eat').addEventListener('click', () => { initAudio(); handleEat(); });
+      el('btn-rest-nextday').addEventListener('click', () => { initAudio(); handleNextDay(); });
+
+      el('btn-ending-replay').addEventListener('click', startNewGame);
+      el('btn-ending-gallery').addEventListener('click', openGalleryModal);
+      el('btn-ending-title').addEventListener('click', returnToTitle);
+      el('btn-close-modal').addEventListener('click', closeModal);
+      el('modal-overlay').addEventListener('click', (e) => { if (e.target === el('modal-overlay')) closeModal(); });
+      window.addEventListener('keydown', (e) => {
+        if ((e.code === 'Space' || e.code === 'Enter') && el('modal-overlay').classList.contains('hidden') && !el('vn-panel').classList.contains('hidden') && !pendingChoices) {
+          e.preventDefault(); advanceDialogue();
+        }
+      });
+    });
+  </script>
+  <audio id="bgm-audio" src="bgm.mp3" preload="auto"></audio>
+</body>
+</html>
